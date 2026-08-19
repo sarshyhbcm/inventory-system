@@ -1,0 +1,8 @@
+node_modules/
+target/
+dist/
+application-alipay-local.yml
+.idea/
+*.iml
+*.log
+.DS_Store

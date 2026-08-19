@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.edu.nuc.web.purchase_order.mapper.PurchaseOrderMapper">
+    <update id="subStock">
+        update purchase_order set purchase_count = purchase_count - #{parm.goodsCount}
+        where order_id = #{parm.orderId}
+          and purchase_count >= #{parm.goodsCount}
+    </update>
+</mapper>

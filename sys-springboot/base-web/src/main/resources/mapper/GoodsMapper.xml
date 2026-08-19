@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.edu.nuc.web.goods.mapper.GoodsMapper">
+    <update id="addStock">
+        update goods set stock = stock + #{parm.goodsCount}
+        where goods_id = #{parm.goodsId}
+    </update>
+    <update id="subStock">
+        update goods set stock = stock - #{parm.goodsCount}
+        where goods_id = #{parm.goodsId}
+          and stock >= #{parm.goodsCount}
+    </update>
+</mapper>

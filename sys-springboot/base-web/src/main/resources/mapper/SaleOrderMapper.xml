@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.edu.nuc.web.sale_order.mapper.SaleOrderMapper">
+    <select id="getList" resultType="cn.edu.nuc.web.sale_order.entity.SaleOrder">
+        select pa.*, g.goods_name, s.supplier_name, u.nick_name
+        from sale_order as pa
+        inner join goods as g on g.goods_id = pa.goods_id
+        inner join supplier as s on s.supplier_id = g.supplier_id
+        inner join sys_user as u on u.user_id = pa.sale_user
+        where 1=1
+        <if test="parm.goodsName != null and parm.goodsName !=''">
+            and g.goods_name LIKE CONCAT('%',#{parm.goodsName},'%')
+        </if>
+        <if test="parm.supplierName != null and parm.supplierName !=''">
+            and s.supplier_name LIKE CONCAT('%',#{parm.supplierName},'%')
+        </if>
+        <if test="parm.nickName != null and parm.nickName !=''">
+            and u.nick_name LIKE CONCAT('%',#{parm.nickName},'%')
+        </if>
+        order by pa.create_time desc
+    </select>
+    <update id="subStock">
+        update sale_order
+        set sale_price = sale_price - #{parm.salePrice},
+            sale_count = sale_count - #{parm.saleCount}
+        where order_id = #{parm.orderId}
+          and sale_count >= #{parm.saleCount}
+    </update>
+</mapper>
