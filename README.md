@@ -22,18 +22,19 @@
 
 ## 界面预览
 
-> 📸 将截图放入 `docs/images/` 目录，按下面的文件名命名即可自动显示（建议宽度 1280px，PNG/JPG）。
-
+登录页
 ![登录页](docs/images/login.png)
-
+首页看板
 ![首页看板](docs/images/dashboard.png)
-
+商品管理
 ![商品管理](docs/images/goods.png)
-
+销售订单
 ![销售订单](docs/images/sale-order.png)
-
+支付宝沙箱支付
+![支付宝沙箱支付](docs/images/pay.png)
+采购管理
 ![采购管理](docs/images/purchase.png)
-
+销售退货
 ![销售退货](docs/images/sale-return.png)
 
 ## 目录结构
